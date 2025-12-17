@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monster Energy Products</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .products {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .heading {
+      font-size: 50px;
+      color: #00ffcc;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 6px rgba(0, 255, 180, 0.7);
+      animation: slideDown 1.2s ease;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: #111;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0, 255, 180, 0.2);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease, color 0.3s ease;
+      color: white; /* default text color */
+    }
+
+    /* ✅ Visible state after scrolling */
+    .product-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card img {
+      height: 180px;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .product-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .product-card button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* 🔥 Flavor-specific hover effects */
+    .absolutely:hover { color: #00e6e6; }
+    .absolutely:hover button { background: #00e6e6; color: #000; }
+
+    .sunrise:hover { color: #ff8800; }
+    .sunrise:hover button { background: #ff8800; color: #000; }
+
+    .red:hover { color: #ff3b3b; }
+    .red:hover button { background: #ff3b3b; color: #000; }
+
+    .blue:hover { color: #3399ff; }
+    .blue:hover button { background: #3399ff; color: #000; }
+
+    .violet:hover { color: #a55bff; }
+    .violet:hover button { background: #a55bff; color: #000; }
+
+    .fiesta:hover { color: #00ffcc; }
+    .fiesta:hover button { background: #00ffcc; color: #000; }
+
+    .citron:hover { color: #e6ff3b; }
+    .citron:hover button { background: #e6ff3b; color: #000; }
+
+    .black:hover { color: #990000; }
+    .black:hover button { background: #eaa608; color: #fff; }
+
+    /* 🔥 Animations */
+    @keyframes slideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-100px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="products" id="products">
+    <h1 class="heading">#MONSTER Energy Products</h1>
+    <div class="product-grid">
+      
+      <div class="product-card absolutely">
+        <img src="monste1.png" alt="Monster Energy Absolutely Zero">
+        <h3>Monster Energy - Absolutely Zero</h3>
+        <p>Zero Calories • Zero Sugar • 16 fl oz</p>
+        <p>The same Monster Energy boost, with zero sugar and calories.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card sunrise">
+        <img src="monster2.png" alt="Monster Energy Ultra Sunrise">
+        <h3>Monster Energy - Ultra Sunrise</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A refreshing citrus flavor with a smooth finish, perfect for any time of day.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card red">
+        <img src="Monster4.png" alt="Monster Energy Ultra Red">
+        <h3>Monster Energy - Ultra Red</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A bold and invigorating berry flavor that delivers a powerful energy boost.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card blue">
+        <img src="monster5.png" alt="Monster Energy Ultra Blue">
+        <h3>Monster Energy - Ultra Blue</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A crisp and refreshing blue flavor that provides a clean energy lift.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card violet">
+        <img src="monster6.png" alt="Monster Energy Ultra Violet">
+        <h3>Monster Energy - Ultra Violet</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A unique and tantalizing grape flavor that energizes your day.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card fiesta">
+        <img src="monster3.png" alt="Monster Energy Ultra Fiesta">
+        <h3>Monster Energy - Ultra Fiesta</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A vibrant and festive tropical flavor that keeps you energized.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card citron">
+        <img src="monster7.png" alt="Monster Energy Ultra Citron">
+        <h3>Monster Energy - Ultra Citron</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A zesty lemon-lime flavor that provides a refreshing energy boost.</p>
+        <button>Add to Cart</button>
+      </div>
+
+      <div class="product-card black">
+        <img src="monster8.png" alt="Monster Energy Ultra Black">
+        <h3>Monster Energy - Ultra Black</h3>
+        <p>10 Calories • Zero Sugar • 16 fl oz</p>
+        <p>A smooth and sophisticated black flavor that energizes your senses.</p>
+        <button>Add to Cart</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ✅ Scroll animation with IntersectionObserver
+    const cards = document.querySelectorAll('.product-card');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

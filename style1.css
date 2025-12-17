@@ -1,0 +1,513 @@
+ 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111111;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ✅ Navbar */
+    nav {
+      width: 100%;
+      background-color: #0111;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;  /* stays on top */
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+    nav .navlogo{
+      margin-top: -10px;
+      margin-left: -10px;
+      cursor: pointer;
+      transition: tansition 0.3s ease-in;
+    }
+    .navlogo:hover{
+      transform: rotate(20deg);
+    }
+
+    nav h2 {
+      font-size: 24px;
+      color: #00ff00;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00ff00;
+    }
+
+    /* ✅ Main section */
+    .mainpage {
+      width: 100%;
+      height: 100vh;
+      /* Texture image with a subtle gradient overlay for depth */
+      background:
+        linear-gradient(to bottom, rgba(151, 244, 80, 0.08), rgba(10,10,10,0.35 )),
+        url("texture.webp") no-repeat center center;
+      /* Both layers should cover the area */
+      background-size: cover, cover;
+      /* Optional: fixed attachment for a slight parallax feel on scroll */
+      background-attachment: scroll;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      padding-top: 60px; /* prevent overlap with navbar */
+    }
+
+    .can-container {
+      width: 200px;
+      height: 300px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .can-container img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      
+    }
+
+    .can-container .front {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .can-container .back {
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .can-container:hover .front {
+      transform: translateY(-60px);
+      opacity: 0;
+    }
+
+    .can-container:hover .back {
+      transform: translateY(-60px);
+      opacity: 1;
+    }
+
+    /* ✅ Quotes */
+    .quote {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #00ff00;
+      font-size: 18px;
+      font-weight: bold;
+      opacity: 0;
+      transition: all 0.6s ease;
+      white-space: nowrap;
+    }
+
+    .quote.left {
+      left: -250px;
+      transform: translateY(-50%) translateX(-30px);
+    }
+
+    .quote.right {
+      right: -250px;
+      transform: translateY(-50%) translateX(30px);
+    }
+
+    .can-container:hover ~ .quote.left {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .can-container:hover ~ .quote.right {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* ✅ Rock */
+    .rock {
+      margin-top: 20px;
+    }
+
+    .rock img {
+      width: 250px;
+      height: auto;
+    }
+  .monster Energy{
+    margin-top: 50px;
+    background: url("monster1.png") no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .heading{
+    font-size: 60px;
+    font-weight: bold;
+    color: white; /* initial text color */
+    margin-left: 35%;
+    cursor: pointer;
+    transition: all 0.5s ease;
+  }
+  .heading:hover{
+      background: linear-gradient(90deg, #97c79d, #188901);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .slider {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+      margin-top: 30px;
+    }
+
+    .slider-track {
+      display: inline-flex;
+      animation: scroll 20s linear infinite;
+    }
+
+    .slider-track img {
+      width: 350px;   /* adjust size */
+      height: 350px;  /* keep consistent */
+      margin: 0 15px;
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .slider-track img:hover {
+      transform: scale(1.2);
+      z-index: 2;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .card1 {
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 300px;
+    }
+    .hover-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: #00ff00;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.6s ease;
+    }
+
+    /* Can always stays in front */
+    .hover-container .can {
+      position: absolute;
+      width: 90px;
+      transition: all 0.6s ease;
+      z-index: 3;
+    }
+
+    /* Hidden expanded content */
+    .hover-container .content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 450px;
+      height: 220px;
+      background: #000;
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .hover-container .btn {
+      margin-top: 100px;
+      background: #00ff00;
+      color: black;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hover-container .btn:hover {
+      background: #0f0;
+      box-shadow: 0 0 10px #0f0;
+    }
+
+    /* Hover Effects */
+    .hover-container:hover {
+      width: 450px;
+      height: 220px;
+      border-radius: 15px;
+      background: #000;
+    }
+
+    .hover-container:hover .content {
+      opacity: 1;
+      transform: scale(1); 
+    }
+
+    .hover-container:hover .can {
+      width: 120px;
+      right: 20px;
+      transform: translateX(130px); /* moves smoothly to the right */
+    }
+
+
+
+
+     .hover-container2 {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: #00ff00;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.6s ease;
+    }
+
+    /* Can always stays in front */
+    .hover-container2 .can2 {
+      position: absolute;
+      width: 90px;
+      transition: all 0.6s ease;
+      z-index: 3;
+    }
+
+    /* Hidden expanded content */
+    .hover-container2 .content2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 450px;
+      height: 220px;
+      background: #000;
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .hover-container2 .btn2 {
+      margin-top: 100px;
+      background: #00ff00;
+      color: black;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hover-container2 .btn2:hover {
+      background: #0f0;
+      box-shadow: 0 0 10px #0f0;
+    }
+
+    /* Hover Effects */
+    .hover-container2:hover {
+      width: 450px;
+      height: 220px;
+      border-radius: 15px;
+      background: #000;
+    }
+
+    .hover-container2:hover .content2 {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hover-container2:hover .can2 {
+      width: 120px;
+      right: 20px;
+      transform: translateX(130px); /* moves smoothly to the right */
+    }
+    .products{
+      margin-top: -50px;
+      background-size: cover;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      padding-top: 60px; /* prevent overlap with navbar */
+    }
+    .drink1{
+      width: 200px;
+      height: 300px;
+      object-fit: contain;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .drink1:hover {
+      transform: translateY(-20px);
+    }
+    .Unleash{
+      font-size: 50px;
+      color: white;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    .Unleash:hover{
+      background: linear-gradient(90deg, #97c79d, #188901);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .Beast{
+      font-size: 80px;
+      color: white;
+      margin-top: -10px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    .Beast:hover{
+      background: linear-gradient(90deg, #97c79d, #188901);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .paragraph{
+      color: white;
+      font-size: 20px;
+      width: 600px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btn3{
+      margin-top: 20px;
+      background: #00ff00;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      
+    }
+    .btn3:hover {
+      background: #0f0;
+      box-shadow: 0 0 10px #0f0;
+    }
+    .footer{
+      width: 100%;
+      height: 60px;
+      /* Use the same texture with a dark overlay to keep footer text readable */
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("texture.webp") no-repeat center center;
+      background-size: cover, cover;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      position: relative;
+      bottom: 0;
+      left: 0;
+    }
+    .footer a{
+      color: #00ff00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer a:hover{
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .card1 {
+        flex-direction: column;
+        gap: 50px;
+      }
+      .hover-container, .hover-container2 {
+        width: 100px;
+        height: 100px;
+      }
+      .hover-container .content, .hover-container2 .content2 {
+        width: 300px;
+        height: 180px;
+      }
+      .hover-container:hover, .hover-container2:hover {
+        width: 300px;
+        height: 180px;
+      }
+      .hover-container .can, .hover-container2 .can2 {
+        width: 70px;
+      }
+      .hover-container:hover .can, .hover-container2:hover .can2 {
+        width: 90px;
+        transform: translateX(90px);
+      }
+      .paragraph{
+        width: 90%;
+        font-size: 16px;
+      }
+      .drink1{
+        width: 150px;
+        height: 225px;
+      }
+      .Unleash{
+        font-size: 40px;
+      }
+      .Beast{
+        font-size: 60px;
+      }
+    }
+
+
+    
